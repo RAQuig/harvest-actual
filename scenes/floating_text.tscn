@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://w7b7v4rcc2dd"]
+
+[node name="1" type="RichTextLabel" unique_id=1770150943]
+offset_right = 14.0
+offset_bottom = 7.0
+theme_override_colors/default_color = Color(0.78431374, 0, 0.08627451, 1)
+theme_override_colors/font_selected_color = Color(0.34582478, 0.78493553, 7.70092e-07, 1)
+theme_override_font_sizes/normal_font_size = 4
+text = "+10 HP"

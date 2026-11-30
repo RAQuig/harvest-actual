@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://j4q54jilbtsp"]
+
+[ext_resource type="FontFile" uid="uid://dc7m7ph17fn37" path="res://assets/balgruf-font/Balgruf-JRye7.ttf" id="1_s8666"]
+[ext_resource type="Script" uid="uid://dglcfhee0e8nh" path="res://scripts/youdiedscene.gd" id="1_xevg3"]
+[ext_resource type="Script" uid="uid://bk3gvb124286n" path="res://scripts/text_color.gd" id="2_xevg3"]
+[ext_resource type="Script" uid="uid://qu870h02ke1r" path="res://scenes/enemies_defeated_num.gd" id="4_kwsyn"]
+
+[node name="Control" type="Control" unique_id=2017321180]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xevg3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1887274829]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1981072129]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -124.0
+offset_bottom = 57.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.99999994, 0.17956504, 0.3352147, 1)
+theme_override_fonts/normal_font = ExtResource("1_s8666")
+theme_override_font_sizes/normal_font_size = 128
+text = "		YOU DIED"
+script = ExtResource("2_xevg3")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=1671152082]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 444.0
+offset_top = 42.0
+offset_right = 444.0
+offset_bottom = 223.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.99999994, 0.17956504, 0.3352147, 1)
+theme_override_fonts/normal_font = ExtResource("1_s8666")
+text = "		You defeated			enemies"
+
+[node name="enemiesDefeatedNum" type="RichTextLabel" parent="." unique_id=45192464]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 577.0
+offset_top = 34.0
+offset_right = 577.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.99999994, 0.17956504, 0.3352147, 1)
+theme_override_fonts/normal_font = ExtResource("1_s8666")
+theme_override_font_sizes/normal_font_size = 24
+script = ExtResource("4_kwsyn")
+
+[node name="buttons" type="Control" parent="." unique_id=1359864488]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="quit" type="Button" parent="buttons" unique_id=9726696]
+layout_mode = 0
+offset_left = 679.0
+offset_top = 450.0
+offset_right = 879.0
+offset_bottom = 504.0
+theme_override_colors/font_color = Color(0.9530284, 0, 0.3230666, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_s8666")
+theme_override_font_sizes/font_size = 32
+text = "QUIT"
+
+[node name="restart" type="Button" parent="buttons" unique_id=1510134036]
+layout_mode = 0
+offset_left = 343.0
+offset_top = 450.0
+offset_right = 543.0
+offset_bottom = 504.0
+theme_override_colors/font_color = Color(0.34795943, 0.8507366, 0.50014174, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("1_s8666")
+theme_override_font_sizes/font_size = 32
+text = "RESTART"
+
+[connection signal="pressed" from="buttons/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="buttons/restart" to="." method="_on_restart_pressed"]

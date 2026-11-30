@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://b7o33dxnleype"]
+
+[ext_resource type="Script" uid="uid://db4elruw0kqow" path="res://how2play.gd" id="1_w502u"]
+[ext_resource type="FontFile" uid="uid://dc7m7ph17fn37" path="res://assets/balgruf-font/Balgruf-JRye7.ttf" id="2_tp0sa"]
+
+[node name="Control" type="Control" unique_id=1517453514]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w502u")
+
+[node name="MenuFade" type="Control" parent="." unique_id=328349099]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 246.0
+grow_vertical = 2
+
+[node name="ColorRect2" type="ColorRect" parent="MenuFade" unique_id=287685815]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 25.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.09803922)
+
+[node name="ColorRect3" type="ColorRect" parent="MenuFade" unique_id=668610701]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_right = 50.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.11764706)
+
+[node name="ColorRect4" type="ColorRect" parent="MenuFade" unique_id=1600857098]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_right = 75.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.13725491)
+
+[node name="ColorRect5" type="ColorRect" parent="MenuFade" unique_id=726073009]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_right = 100.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.15686275)
+
+[node name="ColorRect7" type="ColorRect" parent="MenuFade" unique_id=1119610179]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_right = 125.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19607843)
+
+[node name="ColorRect8" type="ColorRect" parent="MenuFade" unique_id=410403256]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 125.0
+offset_right = 150.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.23529412)
+
+[node name="ColorRect9" type="ColorRect" parent="MenuFade" unique_id=675707979]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_right = 175.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.27450982)
+
+[node name="ColorRect10" type="ColorRect" parent="MenuFade" unique_id=127062757]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 175.0
+offset_right = 200.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.29411766)
+
+[node name="ColorRect11" type="ColorRect" parent="MenuFade" unique_id=139423245]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 200.0
+offset_right = 225.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3529412)
+
+[node name="ColorRect6" type="ColorRect" parent="MenuFade" unique_id=1341631735]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 225.0
+offset_right = 250.0
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=294260244]
+layout_mode = 0
+offset_left = 249.0
+offset_right = 1867.0
+offset_bottom = 928.0
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=249563986]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 18.0
+offset_right = 1114.0
+offset_bottom = 626.0
+theme_override_fonts/normal_font = ExtResource("2_tp0sa")
+theme_override_font_sizes/normal_font_size = 32
+text = "Controls:
+ - WASD or Arrow keys for movement
+ - Spacebar to attack
+
+Aim:
+ - Beat as many enemies as you can.
+ - Your health is displayed above your head. You start with 25
+ - Enemies drop 'health paks'
+ - If you have over the amount of max HP, you have ' overhealed' and the lightning bolt will show.
+
+Click, 'ready' to start playing"
+
+[node name="Button2" type="Button" parent="." unique_id=1017030887]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 19.0
+offset_right = 235.0
+offset_bottom = 97.0
+theme_override_fonts/font = ExtResource("2_tp0sa")
+theme_override_font_sizes/font_size = 24
+text = "Play -->"
+
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

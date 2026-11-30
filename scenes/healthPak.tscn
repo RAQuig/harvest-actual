@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ciq67mcwn4y41"]
+
+[ext_resource type="Script" uid="uid://deogyiiq34588" path="res://scripts/health_pak.gd" id="1_1nbvs"]
+[ext_resource type="Texture2D" uid="uid://d0elc4wtshmhx" path="res://assets/pixil-frame-0(3).png" id="2_1nbvs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s4yme"]
+radius = 13.0
+
+[node name="Node2D" type="Node2D" unique_id=740680734]
+script = ExtResource("1_1nbvs")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1912992562 groups=["healthPak"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=585893662]
+texture = ExtResource("2_1nbvs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=131649455]
+shape = SubResource("CircleShape2D_s4yme")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_healthPak_touched"]
