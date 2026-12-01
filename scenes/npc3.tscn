@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://c7ofcd5n7hxr2"]
+
+[ext_resource type="Script" uid="uid://63m7vdet5pe5" path="res://scripts/npc3.gd" id="1_184tl"]
+[ext_resource type="Texture2D" uid="uid://bmtevaf7qp53e" path="res://assets/npc.png" id="2_7h8xb"]
+[ext_resource type="FontFile" uid="uid://dc7m7ph17fn37" path="res://assets/balgruf-font/Balgruf-JRye7.ttf" id="3_fgppf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0f717"]
+radius = 33.83785
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abqhh"]
+atlas = ExtResource("2_7h8xb")
+region = Rect2(0, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rv78h"]
+atlas = ExtResource("2_7h8xb")
+region = Rect2(16, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7n8xq"]
+atlas = ExtResource("2_7h8xb")
+region = Rect2(32, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wlns"]
+atlas = ExtResource("2_7h8xb")
+region = Rect2(48, 0, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0f717"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abqhh")
+}],
+"loop": 1,
+"name": &"npc1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rv78h")
+}],
+"loop": 1,
+"name": &"npc2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7n8xq")
+}],
+"loop": 1,
+"name": &"npc3",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wlns")
+}],
+"loop": 1,
+"name": &"npc4",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ydt4"]
+size = Vector2(16, 24)
+
+[node name="Node2D" type="Node2D" unique_id=1556168512]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=282473232]
+script = ExtResource("1_184tl")
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D" unique_id=1829003331]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D" unique_id=1404872130]
+shape = SubResource("CircleShape2D_0f717")
+debug_color = Color(0.91323864, 0.21967858, 0.49571097, 0.41960785)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=310838961]
+sprite_frames = SubResource("SpriteFrames_0f717")
+animation = &"npc4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=759797116]
+shape = SubResource("RectangleShape2D_7ydt4")
+
+[node name="Control" type="Control" parent="." unique_id=1969941660]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=882831258]
+visible = false
+layout_mode = 0
+offset_left = -19.0
+offset_top = -26.0
+offset_right = 20.0
+offset_bottom = -13.0
+theme_override_fonts/normal_font = ExtResource("3_fgppf")
+theme_override_font_sizes/normal_font_size = 8
+text = "PRESS 'E'"
+
+[connection signal="body_entered" from="CharacterBody2D/Area2D" to="CharacterBody2D" method="_on_area_entered"]

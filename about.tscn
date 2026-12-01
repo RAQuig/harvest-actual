@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://m1j1k1fhb17l"]
 
-[ext_resource type="Script" uid="uid://db4elruw0kqow" path="res://how2play.gd" id="1_pp48r"]
+[ext_resource type="Script" uid="uid://cx7dtfheycmpt" path="res://about.gd" id="1_pp48r"]
 [ext_resource type="FontFile" uid="uid://dc7m7ph17fn37" path="res://assets/balgruf-font/Balgruf-JRye7.ttf" id="2_pp48r"]
 
 [node name="Control" type="Control" unique_id=1517453514]
@@ -137,4 +137,4 @@ theme_override_font_sizes/font_size = 24
 text = "<---
 Back to Main Menu"
 
-[connection signal="pressed" from="Button2" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

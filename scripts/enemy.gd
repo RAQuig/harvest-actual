@@ -86,16 +86,3 @@ func spawn_health_pack() -> void:
 	var pack = health_pak_scene.instantiate()
 	pack.global_position = global_position
 	get_tree().current_scene.add_child(pack)
-
-func bounce_away_from(target_position: Vector2, force: float = 350.0) -> void:
-	var push_dir = global_position.direction_to(target_position)
-	velocity = -push_dir * force
-	pass
-
-func slide_to_random_spot() -> void:
-	var random_x = randf_range(-816, 816)
-	var random_y = randf_range(-304, 304)
-	var target_pos = Vector2(random_x, random_y)
-	
-	var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "global_position", target_pos, 0.4)

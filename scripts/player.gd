@@ -13,6 +13,7 @@ var lastDirectionPressed: String = "down"
 var is_attacking: bool = false
 
 func _ready() -> void:
+	Autobus.player = self
 	animation.animation_finished.connect(_on_animation_finished)
 	_disable_all_hitboxes()
 	Autobus._enemy_defeated.connect(_xp_add)

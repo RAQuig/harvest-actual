@@ -25,3 +25,7 @@ func _get_random_offscreen_position() -> Vector2:
 	var angle = randf() * TAU
 	var distance = randf_range(700, 1000)
 	return player.global_position + Vector2(cos(angle), sin(angle)) * distance
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.

@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://74h8jss1i1ys" path="res://assets/Hero.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://dmi3hsmwtlteg" path="res://assets/pixil-frame-0(1).png" id="3_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://dcx62q4nwv17f" path="res://assets/pixil-frame-0(4).png" id="4_dqkch"]
+[ext_resource type="FontFile" uid="uid://dc7m7ph17fn37" path="res://assets/balgruf-font/Balgruf-JRye7.ttf" id="5_fjrip"]
+[ext_resource type="Shader" uid="uid://ct7bgjj1kk05n" path="res://scripts/player.gdshader" id="6_smehm"]
+[ext_resource type="Script" uid="uid://ts3n2dd6x4ja" path="res://scripts/gui-player.gd" id="6_ur7pv"]
+[ext_resource type="FontFile" uid="uid://jfb3ga85bkmp" path="res://assets/balgruf-font/BalgrufItalic-GOyem.ttf" id="7_fjrip"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s4yme"]
 radius = 14.916855
@@ -251,12 +255,80 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0, 0, 0, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_smehm"]
+shader = ExtResource("6_smehm")
+shader_parameter/radius = 0.425
+shader_parameter/softness = 0.01
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ns0lh"]
+atlas = ExtResource("2_qhqgy")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ur7pv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ns0lh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Node2D" type="Node2D" unique_id=814395009]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1281676320 groups=["player"]]
 y_sort_enabled = true
 motion_mode = 1
 script = ExtResource("1_g2els")
+
+[node name="GUI" type="Control" parent="CharacterBody2D" unique_id=618484015]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -383.0
+offset_top = 2.0
+offset_right = 384.0
+offset_bottom = 216.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="CharacterBody2D/GUI" unique_id=1176704901]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.32915837, 0.3291584, 0.3291584, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CharacterBody2D/GUI" unique_id=2127344982]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 291.0
+offset_top = -1.0
+offset_right = 477.0
+offset_bottom = 48.0
+theme_override_fonts/normal_font = ExtResource("5_fjrip")
+theme_override_font_sizes/normal_font_size = 32
+text = "~~~ NPC ~~~"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CharacterBody2D/GUI" unique_id=356102119]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 15.0
+offset_top = 37.0
+offset_right = 752.0
+offset_bottom = 201.0
+theme_override_colors/default_color = Color(0.8496211, 0.8496211, 0.8496211, 1)
+theme_override_fonts/normal_font = ExtResource("5_fjrip")
+text = "[DEFAULT TEXT] If you see this, something broke....."
 
 [node name="Hitboxes" type="Node2D" parent="CharacterBody2D" unique_id=791722689]
 
@@ -338,3 +410,126 @@ visible = false
 position = Vector2(29, 14)
 scale = Vector2(0.87500006, 0.87500006)
 texture = ExtResource("4_dqkch")
+
+[node name="GUI_inventory_questTrack" type="Control" parent="CharacterBody2D" unique_id=900624735]
+visible = false
+z_index = 10
+layout_mode = 3
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_ur7pv")
+
+[node name="ColorRect" type="ColorRect" parent="CharacterBody2D/GUI_inventory_questTrack" unique_id=396037265]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -383.0
+offset_top = -216.0
+offset_right = -125.0
+offset_bottom = 216.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7162962, 0.7162962, 0.7162962, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="CharacterBody2D/GUI_inventory_questTrack" unique_id=1628418541]
+material = SubResource("ShaderMaterial_smehm")
+layout_mode = 0
+offset_left = -360.0
+offset_top = -199.0
+offset_right = -275.0
+offset_bottom = -114.0
+color = Color(0.5152081, 0.5152081, 0.515208, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D/GUI_inventory_questTrack" unique_id=1732976793]
+position = Vector2(-318, -159)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_ur7pv")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CharacterBody2D/GUI_inventory_questTrack" unique_id=1875721105]
+layout_mode = 0
+offset_left = -276.0
+offset_top = -177.0
+offset_right = -130.0
+offset_bottom = -129.0
+theme_override_fonts/normal_font = ExtResource("5_fjrip")
+theme_override_font_sizes/normal_font_size = 32
+text = "QUESTS"
+
+[node name="questTracker" type="Control" parent="CharacterBody2D/GUI_inventory_questTrack" unique_id=1495798405]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="QuestNames" type="Control" parent="CharacterBody2D/GUI_inventory_questTrack/questTracker" unique_id=53378653]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CharacterBody2D/GUI_inventory_questTrack/questTracker/QuestNames" unique_id=1801705381]
+layout_mode = 0
+offset_left = -351.0
+offset_top = -98.0
+offset_right = -282.0
+offset_bottom = -25.0
+text = "Quest 1: Kill 10 Enemies"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CharacterBody2D/GUI_inventory_questTrack/questTracker/QuestNames" unique_id=547074882]
+layout_mode = 0
+offset_left = -352.0
+offset_top = -24.0
+offset_right = -283.0
+offset_bottom = 49.0
+text = "Quest 2: Kill 25 Enemies"
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="CharacterBody2D/GUI_inventory_questTrack/questTracker/QuestNames" unique_id=1700864038]
+layout_mode = 0
+offset_left = -352.0
+offset_top = 51.0
+offset_right = -283.0
+offset_bottom = 124.0
+text = "Quest 3: Kill 50 Enemies"
+
+[node name="status" type="Control" parent="CharacterBody2D/GUI_inventory_questTrack/questTracker" unique_id=1721985647]
+anchors_preset = 0
+offset_left = -379.0
+offset_top = -215.0
+offset_right = -339.0
+offset_bottom = -175.0
+
+[node name="Q1" type="RichTextLabel" parent="CharacterBody2D/GUI_inventory_questTrack/questTracker/status" unique_id=1026508342]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 120.0
+offset_top = 137.0
+offset_right = 226.0
+offset_bottom = 177.0
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("7_fjrip")
+text = "Incomplete"
+
+[node name="Q2" type="RichTextLabel" parent="CharacterBody2D/GUI_inventory_questTrack/questTracker/status" unique_id=1306230271]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 118.0
+offset_top = 206.0
+offset_right = 224.0
+offset_bottom = 246.0
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("7_fjrip")
+text = "Incomplete"
+
+[node name="Q3" type="RichTextLabel" parent="CharacterBody2D/GUI_inventory_questTrack/questTracker/status" unique_id=634191144]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 112.0
+offset_top = 279.0
+offset_right = 218.0
+offset_bottom = 319.0
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("7_fjrip")
+text = "Incomplete"

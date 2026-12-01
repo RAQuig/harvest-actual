@@ -3,6 +3,18 @@ extends Node
 const instaKill: int = 9223372036854775807
 var enemiesDefeated: int = 0
 var XP = 0
+var npcQuests = [1,2,3,4,5]
+var currentQuestPlayer: float = 0
+@onready var player: Node2D = null
+var quest1progressORIGINAL = 0
+var quest1progress = 0
+var quest1Complete: bool = false
+var quest2progressORIGINAL = 0
+var quest2progress = 0
+var quest2Complete: bool = false
+var quest3progressORIGINAL = 0
+var quest3progress = 0
+var quest3Complete: bool = true
 
 signal _enemy_damaged(damage_int: int)
 signal _player_damaged(damage_int: int)
