@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cvkvtb25je5tc"]
 
 [ext_resource type="Script" uid="uid://diogpnw6nc1vc" path="res://scripts/main_menu.gd" id="1_lti8b"]
+[ext_resource type="Texture2D" uid="uid://bu50q1koklguw" path="res://assets/titlescreen.png" id="2_ouk20"]
 
 [node name="Control" type="Control" unique_id=1517453514]
 layout_mode = 3
@@ -11,11 +12,25 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lti8b")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=294260244]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1266521847]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ouk20")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=294260244]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -574.0
+offset_top = -1.0
+offset_right = -326.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.3019608, 0.3019608, 0.3019608, 1)
