@@ -148,10 +148,6 @@ theme_override_constants/separation = 27
 layout_mode = 2
 text = "Play"
 
-[node name="setting" type="Button" parent="buttons/VBoxContainer" unique_id=11068222]
-layout_mode = 2
-text = "Settings"
-
 [node name="about" type="Button" parent="buttons/VBoxContainer" unique_id=1991464224]
 layout_mode = 2
 text = "About"
@@ -161,6 +157,5 @@ layout_mode = 2
 text = "Quit"
 
 [connection signal="pressed" from="buttons/VBoxContainer/play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="buttons/VBoxContainer/setting" to="." method="_on_setting_pressed"]
 [connection signal="pressed" from="buttons/VBoxContainer/about" to="." method="_on_about_pressed"]
 [connection signal="pressed" from="buttons/VBoxContainer/quit" to="." method="_on_quit_pressed"]

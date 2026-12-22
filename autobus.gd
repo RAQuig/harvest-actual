@@ -14,7 +14,7 @@ var quest2progress = 0
 var quest2Complete: bool = false
 var quest3progressORIGINAL = 0
 var quest3progress = 0
-var quest3Complete: bool = true
+var quest3Complete: bool = false
 
 signal _enemy_damaged(damage_int: int)
 signal _player_damaged(damage_int: int)
